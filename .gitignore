@@ -1,0 +1,36 @@
+# Rust / Tauri build (never commit — contains machine-specific paths under target/.rustc_info.json)
+src-tauri/target/
+
+# Env files (API keys)
+.env
+.env.*
+!.env.example
+
+# Accidental local DB copies in repo root
+*.sqlite3
+*.db
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

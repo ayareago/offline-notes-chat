@@ -1,0 +1,461 @@
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-raised);
+  gap: 12px;
+}
+
+.app-title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+}
+
+.ollama-pill {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+  max-width: 52%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ollama-pill.ok {
+  border-color: rgba(80, 180, 120, 0.45);
+  color: #9dd4b0;
+}
+
+.ollama-pill.err {
+  border-color: rgba(224, 88, 88, 0.45);
+  color: #f0a0a0;
+}
+
+.tabs-root {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.tabs-list {
+  display: flex;
+  gap: 4px;
+  padding: 6px 12px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-base);
+}
+
+.tabs-tab {
+  padding: 8px 14px;
+  font-size: 13px;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+  cursor: pointer;
+  position: relative;
+  transition: color var(--dur-panel) var(--ease-out),
+    background var(--dur-panel) var(--ease-out);
+}
+
+.tabs-tab:hover {
+  color: var(--text-secondary);
+}
+
+.tabs-tab[data-selected] {
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  box-shadow: inset 0 -1px 0 var(--bg-surface);
+}
+
+.tabs-panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px;
+  background: var(--bg-base);
+  animation: panelIn var(--dur-panel) var(--ease-out);
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chat-layout {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  gap: 10px;
+}
+
+.chat-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.chat-toolbar label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chat-toolbar-model {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.checkbox-rag {
+  accent-color: var(--accent);
+}
+
+.scroll-viewport {
+  flex: 1;
+  min-height: 120px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+}
+
+.chat-scroll-viewport {
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.scroll-content {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chat-scroll-content {
+  min-height: 100%;
+}
+
+.chat-empty {
+  align-self: center;
+  max-width: 28rem;
+  text-align: center;
+  padding: 28px 16px 20px;
+}
+
+.chat-empty-title {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+}
+
+.chat-empty-lead {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.chat-empty-hint {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.msg {
+  max-width: min(92%, 44rem);
+  padding: 10px 14px;
+  font-size: 14px;
+  line-height: 1.45;
+  border: 1px solid var(--border-subtle);
+}
+
+.msg-body {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.msg-user {
+  align-self: flex-end;
+  border-radius: 16px 16px 4px 16px;
+  background: var(--bg-surface);
+  border-color: var(--accent-dim);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+.msg-assistant {
+  align-self: flex-start;
+  border-radius: 16px 16px 16px 4px;
+  background: linear-gradient(165deg, #2c2c30 0%, #242428 100%);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+}
+
+.msg-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.msg-streaming-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.stream-shimmer {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--border-strong) 0%,
+    rgba(127, 109, 242, 0.45) 45%,
+    var(--border-strong) 90%
+  );
+  background-size: 200% 100%;
+  animation: streamShimmer 1.35s ease-in-out infinite;
+}
+
+@keyframes streamShimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stream-shimmer {
+    animation: none;
+    background: var(--border-strong);
+  }
+}
+
+.chat-composer-shell {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  padding: 10px 12px;
+  border-radius: calc(var(--radius) + 4px);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-raised);
+  box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.03) inset;
+}
+
+.chat-composer-shell:focus-within {
+  border-color: rgba(127, 109, 242, 0.5);
+  box-shadow: 0 0 0 2px var(--accent-dim), 0 -1px 0 rgba(255, 255, 255, 0.03) inset;
+}
+
+.chat-input {
+  flex: 1;
+  min-height: 72px;
+  resize: vertical;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-base);
+}
+
+.chat-composer-shell .chat-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.chat-composer-shell:focus-within .chat-input:not(:focus) {
+  border-color: var(--border-strong);
+}
+
+.chat-send {
+  flex-shrink: 0;
+  align-self: flex-end;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background var(--dur-panel) var(--ease-out),
+    border-color var(--dur-panel) var(--ease-out);
+}
+
+.btn:hover {
+  background: #323232;
+  border-color: #4a4a4a;
+}
+
+.btn-primary {
+  background: rgba(127, 109, 242, 0.18);
+  border-color: rgba(127, 109, 242, 0.45);
+  color: #e4e0ff;
+}
+
+.btn-primary:hover {
+  background: rgba(127, 109, 242, 0.28);
+}
+
+.btn-ghost {
+  background: transparent;
+}
+
+.library-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.library-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+  font-size: 13px;
+}
+
+.settings-grid {
+  display: grid;
+  gap: 12px;
+  max-width: 480px;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-raised);
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.field input + input,
+.field select + input {
+  margin-top: 8px;
+}
+
+/* Base UI Dialog + transitions.dev-inspired modal */
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(2px);
+  z-index: 1000;
+  animation: backdropIn var(--dur-modal) var(--ease-out);
+}
+
+@keyframes backdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.dialog-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.96);
+  z-index: 1001;
+  min-width: min(420px, 92vw);
+  max-width: 92vw;
+  padding: 18px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-raised);
+  box-shadow: var(--shadow-modal);
+  animation: modalIn var(--dur-modal) var(--ease-out) forwards;
+}
+
+.dialog-popup[data-open] {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+@keyframes modalIn {
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+.dialog-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.dialog-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 0 0 16px;
+  line-height: 1.45;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.loader-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
