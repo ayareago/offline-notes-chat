@@ -35,3 +35,7 @@ Point **API base URL** at any **OpenAI-compatible** server (including a future l
 | `OPENROUTER_API_KEY` | API key (overrides saved key) |
 | `OPENROUTER_HTTP_REFERER` | `Referer` header for OpenRouter |
 | `OPENROUTER_APP_TITLE` | `X-Title` header |
+
+## License
+
+[MIT](LICENSE)
